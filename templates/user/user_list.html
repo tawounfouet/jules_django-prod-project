@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Users</h1>
+    <ul class="list-group">
+        {% for user_obj in users %}
+            <li class="list-group-item">
+                <a href="{% url 'user:detail' user_obj.username %}">{{ user_obj.username }}</a>
+            </li>
+        {% empty %}
+            <p>No users found.</p>
+        {% endfor %}
+    </ul>
+{% endblock %}

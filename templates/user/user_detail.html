@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>{{ user_obj.username }}</h1>
+    {% if user_obj.avatar %}
+        <img src="{{ user_obj.avatar.url }}" alt="{{ user_obj.username }}" class="img-thumbnail" style="max-width: 200px;">
+    {% endif %}
+    <p><strong>Bio:</strong> {{ user_obj.bio|default:"No bio." }}</p>
+    <p><strong>Date of Birth:</strong> {{ user_obj.date_of_birth|default:"Not specified" }}</p>
+
+    <a href="{% url 'user:list' %}" class="btn btn-secondary">Back to users</a>
+{% endblock %}
